@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="icon" href="per.jpeg" type="image/jpeg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* BODY */
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+            /* same as navbar height */
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ab5283, #3f112b);
+            /* Prevent horizontal scroll */
+        }
+        /* NAVIGATION */
+        
+        #s {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: rgba(41, 69, 194, 0.879);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 30px;
+            border-radius: 15px;
+        }
+        
+        #s h3 {
+            color: rgba(208, 184, 208, 0.945);
+            transition: 0.2s ease;
+            cursor: pointer;
+        }
+        
+        #s h3:hover {
+            filter: brightness(120%);
+            color: #082e2e;
+        }
+        
+        #s ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        
+        #s ul li a {
+            text-decoration: none;
+            color: aliceblue;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+        
+        #s ul li a:hover {
+            color: #918282;
+            filter: brightness(120%);
+        }
+        /* BUTTON */
+        
+        #pr {
+            display: inline-block;
+            padding: 15px 25px;
+            background-color: lightblue;
+            border-radius: 50px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s ease;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        #pr:hover {
+            color: rgb(174, 136, 86);
+            filter: brightness(120%);
+            transform: scale(1.05);
+        }
+        /* INTRO SECTION */
+        
+        #b1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ab5283, #3f112b);
+            height: 100vh;
+            /* Better for mobile */
+            width: 100%;
+            text-align: center;
+            gap: 40px;
+            padding: 20px;
+        }
+        
+        #b1 div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.3;
+        }
+        
+        #b1 h2 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        #b1 p {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        
+        #b1 aside img {
+            height: 120px;
+            width: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+        }
+        
+        #b1 aside img:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        /* ABOUT SECTION */
+        
+        #b2 {
+            background-color: #ffffff;
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #b2 img {
+            border-radius: 50%;
+            margin-right: 20%;
+        }
+        
+        #b2 pre {
+            color: rgb(18, 135, 155);
+            font-weight: bold;
+            white-space: pre-wrap;
+        }
+        
+        #b3 {
+            margin: 70px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        #b4 {
+            background-color: #6e547a;
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        #b6 {
+            background-color: #dcbacd;
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        #footer {
+            background-color: #521b39;
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        
+        #footer p {
+            margin: 10px 0;
+            margin-top: 50px;
+        }
+        
+        #contact-info {
+            display: flex;
+            justify-content: space-between;
+            /* Push mail left, phone right */
+            align-items: center;
+            margin-top: 20px;
+            padding: 0 20px;
+            /* optional: add some side padding */
+        }
+        /* Individual items (mail + phone) spacing */
+        
+        #contact-info p {
+            margin: 0 5px 0 0;
+        }
+        
+        #contact-info a {
+            color: #fff;
+            font-weight: 100;
+            margin-left: 5px;
+            transition: 0.2s ease;
+        }
+        
+        #contact-info a:hover {
+            color: #944b75;
+            text-decoration: underline;
+        }
+        /* MOBILE */
+        /* MOBILE */
+        
+        @media (max-width: 768px) {
+            #s {
+                justify-content: space-between;
+                /* push list to right */
+                padding: 5px 10px;
+            }
+            #s ul {
+                margin-left: auto;
+                /* ensures ul is on far right */
+                gap: 8px;
+            }
+            #s h3 {
+                font-size: clamp(12px, 4vw, 16px);
+            }
+            #s ul li a {
+                font-size: clamp(10px, 3.5vw, 14px);
+            }
+            /* Hide extra links on mobile */
+            #s ul li a.news,
+            #s ul li a.portfolio,
+            #s ul li a.contact {
+                display: none;
+            }
+            /* Intro Section mobile layout */
+            #b1 {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            #b1 h3 {
+                font-size: 20px;
+            }
+            #b1 p {
+                font-size: 14px;
+            }
+            #b1 aside img {
+                height: 100px;
+                width: 100px;
+            }
+            #pr {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+            /* ADDED: Contact info vertical layout */
+            #contact-info img {
+                width: 35px;
+                height: 35px;
+            }
+            #contact-info p,
+            #contact-info a {
+                font-size: 12px;
+                /* shrink text size */
+            }
+            #contact-info {
+                justify-content: center;
+                /* center all items */
+                gap: 20px;
+                /* even spacing between them */
+                padding: 0;
+                /* remove extra side padding */
+                text-align: center;
+                /* ensures text aligns centrally */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVIGATION -->
+    <section id="s">
+        <h3>{SID}</h3>
+        <ul>
+            <li><a href="#b1">HOME</a></li>
+            <li><a href="#b2">About</a></li>
+            <li><a href="#b3" class="news">News</a></li>
+            <li><a href="#b4">Experience</a></li>
+            <li><a href="#Portfolio" class="portfolio">Portfolio</a></li>
+            <li><a href="#b6">Skills</a></li>
+            <li><a href="#Education">Education</a></li>
+            <li><a href="#footer" class="contact">Contact</a></li>
+        </ul>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <div id="b1">
+        <div>
+            <h2>Hi, I am Sid</h2>
+            <p>student from Dehradun|Aspiring Developer</p>
+            <a href="#project" id="pr">MY PROJECT</a>
+        </div>
+        <aside>
+            <img src="cat.jpeg" alt="cat">
+        </aside>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <div id="b2">
+        <img src="download.png" alt="">
+        <pre>
+I am Sid Raw, a student from Dehradun
+interested in web development, design, 
+and technology. I love learning new
+things and building creative projects.
+    </pre>
+    </div>
+    <div id="b3">
+        <h2>Coming Soon!</h2>
+        <p>Stay tuned for updates on my latest news and projects.</p>
+    </div>
+    <div id="b4">
+        <h2>Experience</h2>
+    </div>
+    <div id="b6">
+        <h2>Skills</h2>
+        <p>HTML, CSS, python,c,c++</p>
+    </div>
+    <footer id="footer">
+
+        <h4>Contact Information</h4>
+
+        <div id="contact-info">
+            <div>
+                <img src="add.png" alt="address" style="width: 50px; height: 50px; border-radius: 60%;">
+                <p>Dehradun</p>
+                <P>UTTARAKHAND</P>
+            </div>
+            <div>
+                <img src="per.jpeg" alt="mail" style="width: 50px; height: 50px; border-radius: 40%;">
+                <p>Mail to </p><a href="mailto:siddhant00rawat@gmail.com">siddhant00rawat</a>
+            </div>
+            <div>
+                <img src="CALL.png" alt="phone" style="width: 50px; height: 50px; border-radius: 50%;">
+                <p>Call to </p><a href="tel:+918126973334">+918126973334</a>
+            </div>
+
+        </div>
+        <p>&copy; 2025 Sid Raw. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
